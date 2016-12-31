@@ -64,6 +64,7 @@ if (personMainFrament != null) {
 ```
 
 接下来就是判断显示当前的Frament页面
+
 ``` if (TextUtils.equals(tag, mHeaderTagHomeBookList) )) {     
     if (mHomeBookListFrament == null) {         
         mHomeBookListFrament = new HomeBookListFrament();         
