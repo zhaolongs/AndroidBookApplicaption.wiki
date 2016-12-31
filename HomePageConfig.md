@@ -1,8 +1,7 @@
 welcome scan homepageconfig page.
 ### 主页面配制说明 
 采用 activity 承载不同的fragment 来切换显示tab页面
-<ul>
-<li>
+
 首先是
 ```
 //获取 fragmentManager 
@@ -11,8 +10,7 @@ FragmentManager fm = getFragmentManager();
 FragmentTransaction ft = fm.beginTransaction();
 
 ```
-</li>
-<li>
+
 可以为fragment 的切换设置属性动画
 ```
 //设置切换动画
@@ -32,8 +30,7 @@ if (TextUtils.equals(tag, mHeaderTagHomeBookList)) {
  }
 ```
 在这里是 给不用的Frament 设置了不同的进入与退出的动画 
-</li>
-<li>
+
 接下来就是从frament管理 栈中取出固定标签的frament 
 ```
 Fragment mHomeBookListFrament = fm.findFragmentByTag(mHeaderTagHomeBookList);
@@ -44,8 +41,7 @@ Fragment personMainFrament = fm.findFragmentByTag(mTagPersonFrament);
 Fragment mLoginFrament = fm.findFragmentByTag(mLoginFramentTag); 
 ```
 我这里是取出了 五个 frament
-</li>
-<li>
+
 将其全部隐藏
 ```
 if (mLoginFrament != null) {
@@ -66,8 +62,7 @@ if (personMainFrament != null) {
 }
 
 ```
-</li>
-<li>
+
 接下来就是判断显示当前的Frament页面
 ``` if (TextUtils.equals(tag, mHeaderTagHomeBookList) )) {     
     if (mHomeBookListFrament == null) {         
@@ -92,6 +87,5 @@ if (personMainFrament != null) {
 
 ```
 最后 commit 
-</li>
-</ul>
+
 
