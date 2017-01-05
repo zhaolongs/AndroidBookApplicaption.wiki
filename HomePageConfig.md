@@ -200,5 +200,74 @@ Fragment的基本使用方法
 	•	3.向容器内加入Fragment，一般使用add或者replace方法实现，需要传入容器的id和Fragment的实例。
 	•	4.提交事务，调用commit方法提交
 
+### getActivity() 引用问题
+* 在Fragment中常常需要使用到content对象，大多数的时候可能你遇到过getActivity()返回null，或者平时运行完好的代码，在“内存重启”之后，调用getActivity()的地方却返回null，报了空指针异常。
+* 大多数情况下的原因：你在调用了getActivity()时，当前的Fragment已经onDetach()了宿主Activity。比如：你在pop了Fragment之后，该Fragment的异步任务仍然在执行，并且在执行完成后调用了getActivity()方法，这样就会空指针;
+#### 解决方法
+* 用getContext()替代getActivity()
+* 定义全局变量 Context ,在onAttach方法中进行初始化
+
+```
+  Context context;
+  
+  @Override
+  
+  public void onAttach(Activity activity) {
+  
+      super.onAttach(activity);
+      
+      this.context=activity;
+      
+  }
+```
+
+### 利用savedInstanceState来进行优化创建
+* 1
+
+```
+@Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        FragmentManager fm = getSupportFragmentManager();
+        FragmentTransaction ft = fm.beginTransaction();
+
+        FirstFragment firstFragment;
+        if (savedInstanceState==null) {
+            firstFragment=new FirstFragment();
+            ft.add(R.id.fl_fragment, firstFragment, "FirstFragment");
+        }else {
+            firstFragment = (FirstFragment) fm.findFragmentByTag("FirstFragment");
+        }
+
+    }
+```
+
+* 2 	在 Activity 提供的 onAttachFragment() 方法中处理
+
+```
+ @Override
+ public void onAttachFragment(Fragment fragment) {
+        super.onAttachFragment(fragment);
+        if (fragment instanceof  FirstFragment){
+            firstFragment = (FirstFragment) fragment;
+        }
+   }
+
+```
+
+* 3 创建Fragment时进行判断
+
+```
+		Fragment fragment = getSupportFragmentManager().findFragmentByTag("FirstFragment");
+        if (fragment==null) {
+            firstFragment =new FirstFragment();
+            ft.add(R.id.fl_fragment, firstFragment, "FirstFragment");
+        }else {
+            firstFragment = (FirstFragment) fragment;
+        }
+
+```
+
 
 
